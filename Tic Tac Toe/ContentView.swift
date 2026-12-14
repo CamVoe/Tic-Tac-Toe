@@ -64,6 +64,10 @@ struct ContentView: View {
         checkLine(a: 2, b: 5, c: 8) // right column
         checkLine(a: 0, b: 4, c: 8) // top left bottom right diagonal
         checkLine(a: 2, b: 4, c: 6) // top right bottom left diagonal
+        if !(gameOver || moves.contains("")) {
+            winMessage = "Cat's Game"
+            gameOver = true
+        }
     }
     private func checkLine(a: Int, b: Int, c: Int) {
         if moves[a] != "" && moves[a] == moves[b] && moves[b] == moves[c] {
